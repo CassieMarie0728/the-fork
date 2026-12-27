@@ -282,4 +282,58 @@ test.describe("The Fork - Full User Journey", () => {
     // Wait for the request to complete
     await expect(sendButton).toHaveText("Say It");
   });
+
+  test("should update accessible character counters at warning and limit thresholds", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const forkInput = page.locator('[data-testid="fork-statement-input"]');
+    const forkCounter = page.locator('[data-testid="fork-statement-counter"]');
+    await expect(forkCounter).toHaveText("0/180");
+
+    const assertCounter = async (input, counter, count, max, tone, weight) => {
+      await input.fill("a".repeat(count));
+      await expect(counter).toHaveText(`${count}/${max}`);
+      await expect(counter).toHaveClass(new RegExp(tone));
+      await expect(counter).toHaveAttribute("aria-live", "polite");
+      if (weight) {
+        await expect(counter).toHaveClass(new RegExp(weight));
+      }
+    };
+
+    await assertCounter(forkInput, forkCounter, 152, 180, "text-zinc-400");
+    await assertCounter(
+      forkInput, forkCounter, 153, 180, "text-amber-400", "font-medium"
+    );
+    await assertCounter(forkInput, forkCounter, 179, 180, "text-amber-400");
+    await assertCounter(
+      forkInput, forkCounter, 180, 180, "text-red-400", "font-semibold"
+    );
+    await assertCounter(forkInput, forkCounter, 152, 180, "text-zinc-400");
+
+    await forkInput.fill("I chose engineering instead of art.");
+    await page.locator('[data-testid="open-other-door-button"]').click();
+    await page.locator('[data-testid="message-list-container"]').waitFor();
+
+    const composerInput = page.locator('[data-testid="composer-input"]');
+    const composerCounter = page.locator('[data-testid="composer-counter"]');
+    await expect(composerCounter).toHaveText("0/500");
+
+    await assertCounter(
+      composerInput, composerCounter, 424, 500, "text-zinc-400"
+    );
+    await assertCounter(
+      composerInput, composerCounter, 425, 500, "text-amber-400", "font-medium"
+    );
+    await assertCounter(
+      composerInput, composerCounter, 499, 500, "text-amber-400"
+    );
+    await assertCounter(
+      composerInput, composerCounter, 500, 500, "text-red-400", "font-semibold"
+    );
+    await assertCounter(
+      composerInput, composerCounter, 424, 500, "text-zinc-400"
+    );
+  });
 });
