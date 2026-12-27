@@ -21,3 +21,7 @@
 ## 2025-01-30 - [Contextual Loading Labels for Persona Consistency]
 **Learning:** In a persona-driven application like "The Fork", generic loading indicators (like "Loading...") feel out of place. Contextual labels like "Speaking..." or "Choosing words..." maintain the immersive atmosphere while providing the necessary system status feedback.
 **Action:** Replace generic loading states with persona-consistent micro-copy that reinforces the application's theme while serving the functional purpose of interaction feedback.
+
+## 2026-12-27 - [Accessible character limit warnings]
+**Learning:** Two-stage warnings at 85% and at the hard limit give users time to adjust their input. Persistent polite live regions preserve assistive announcements while styling changes, and weight changes supplement color.
+**Action:** Keep the same thresholds for both counters, retain their existing descriptions, and test the boundaries, full capacity and recovery after deleting text.
